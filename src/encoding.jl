@@ -32,13 +32,21 @@ Builds VariableData from a Schedule.
 function VariableData(schedule::Schedule)::VariableData
     divvarval_mapstrs = get_divvarval_mapstrs(schedule)
 
-    alldiv_strs = unique([div for (_, symbolmap) in divvarval_mapstrs for div in keys(symbolmap)])
+    alldiv_strs = unique([
+        div for (_, symbolmap) in divvarval_mapstrs for div in keys(symbolmap)
+    ])
     alldivs = collect(1:length(alldiv_strs))
     divmap = OrderedDict(enumerate(alldiv_strs))
     inversedivmap = OrderedDict(v => k for (k, v) in divmap)
 
-    allvar_strs = [v for (_, symbolmap) in divvarval_mapstrs for (_, (vars,_)) in symbolmap for v in vars]
-    allval_strs = [v for (_, symbolmap) in divvarval_mapstrs for (_, (_,vals)) in symbolmap for v in vals]
+    allvar_strs = [
+        v for (_, symbolmap) in divvarval_mapstrs for (_, (vars, _)) in symbolmap for
+        v in vars
+    ]
+    allval_strs = [
+        v for (_, symbolmap) in divvarval_mapstrs for (_, (_, vals)) in symbolmap for
+        v in vals
+    ]
 
     allvar_strs = unique(allvar_strs)
     allval_strs = unique(allval_strs)
@@ -87,8 +95,14 @@ function get_divvarval_mapstrs(schedule::Schedule)
         subjects = unique([s for (s, _) in tt.subjectteachers])
         teachers = unique([t for (_, ts) in tt.subjectteachers for t in ts])
 
-        subjectvars = ["$(div)_$(i)_$(j)_subject" for (i,row) in enumerate(tt.data) for j in 1:length(row)]
-        teachervars = ["$(div)_$(i)_$(j)_teacher" for (i,row) in enumerate(tt.data) for j in 1:length(row)]
+        subjectvars = [
+            "$(div)_$(i)_$(j)_subject" for (i, row) in enumerate(tt.data) for
+            j in 1:length(row)
+        ]
+        teachervars = [
+            "$(div)_$(i)_$(j)_teacher" for (i, row) in enumerate(tt.data) for
+            j in 1:length(row)
+        ]
 
         maps[:subject][div] = (subjectvars, subjects)
         maps[:teacher][div] = (teachervars, teachers)

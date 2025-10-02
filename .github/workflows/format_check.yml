@@ -10,33 +10,21 @@ on:
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        julia-version: [1.3.0]
-        julia-arch: [x86]
-        os: [ubuntu-latest]
+    runs-on: ubuntu-latest
     steps:
-      - uses: julia-actions/setup-julia@latest
+      - uses: actions/checkout@v4
+      
+      - uses: julia-actions/setup-julia@v1
         with:
-          version: ${{ matrix.julia-version }}
+          version: '1' # Use the latest stable Julia 1.x release
 
-      - uses: actions/checkout@v1
-      - name: Install JuliaFormatter and format
-        # This will use the latest version by default but you can set the version like so:
-        #
-        # julia  -e 'using Pkg; Pkg.add(PackageSpec(name="JuliaFormatter", version="0.13.0"))'
-        run: |
-          julia  -e 'using Pkg; Pkg.add(PackageSpec(name="JuliaFormatter"))'
-          julia  -e 'using JuliaFormatter; format(".", verbose=true)'
-      - name: Format check
+      - name: Install JuliaFormatter and check formatting
         run: |
           julia -e '
-          out = Cmd(`git diff --name-only`) |> read |> String
-          if out == ""
-              exit(0)
-          else
-              @error "Some files have not been formatted !!!"
-              write(stdout, out)
+            using Pkg; Pkg.add("JuliaFormatter")
+            using JuliaFormatter;
+            is_formatted = format(".", check=true)
+            if !is_formatted
+              @error "Some files are not formatted! Please run JuliaFormatter.format(\".\") locally and commit the changes."
               exit(1)
-          end'
+            end'

@@ -7,12 +7,12 @@ DocMeta.setdocmeta!(
 
 makedocs(;
     modules=[TimetableSolver],
-    authors="sushant <sushant.padha@gmail.com>",
-    repo="https://github.com/Sushant-Padha/TimetableSolver.jl/blob/{commit}{path}#{line}",
+    authors="sushantpadha <24b1057@iitb.ac.in>",
+    repo="https://github.com/sushantpadha/TimetableSolver.jl/blob/{commit}{path}#{line}",
     sitename="TimetableSolver.jl",
     format=Documenter.HTML(;
         prettyurls=get(ENV, "CI", "false") == "true",
-        canonical="https://Sushant-Padha.github.io/TimetableSolver.jl",
+        canonical="https://sushantpadha.github.io/TimetableSolver.jl",
         assets=String[],
     ),
     pages=[
@@ -24,4 +24,4 @@ makedocs(;
     ],
 )
 
-deploydocs(; repo="github.com/Sushant-Padha/TimetableSolver.jl", devbranch="master")
+deploydocs(; repo="github.com/sushantpadha/TimetableSolver.jl", devbranch="master")

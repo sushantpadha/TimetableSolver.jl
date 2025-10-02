@@ -1,3 +1,4 @@
+# build docs
 name: CI
 on:
   push:

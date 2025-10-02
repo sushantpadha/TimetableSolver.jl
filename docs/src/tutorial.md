@@ -162,6 +162,13 @@ For our data, the schedule will be created as:
 schedule = Schedule(tt_C9, tt_D10)
 ```
 
+### Solving
+
+Finally solve the timetable problem by calling the `solve!` method.
+```julia
+solution, status = solve!(schedule)
+```
+
 ---
 
 [^1]: Division represents a group of students studying together. It is a combination of a grade and a section. So, 9-C and 9-D are different divisions, but have the same grade. Grade is just the level at which the students study, like grade 10, 11. It is represented by a simple integer where needed.

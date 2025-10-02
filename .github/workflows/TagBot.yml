@@ -1,3 +1,4 @@
+# automatic tag bumping
 name: TagBot
 on:
   issue_comment:

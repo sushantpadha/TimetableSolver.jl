@@ -28,6 +28,13 @@ Read the [docs](https://sushant-padha.github.io/TimetableSolver.jl/stable).
 
 ## Development
 
+For formatting, run the following in a Julia REPL after moving into project directory
+```julia
+using Pkg
+Pkg.add("JuliaFormatter")
+using JuliaFormatter
+format(".")
+```
 
 ## Changes
 

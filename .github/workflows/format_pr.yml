@@ -1,7 +1,7 @@
+# auto format files and merge pr
 name: format-pr
 on:
-  schedule:
-    - cron: '0 0 * * *'
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
