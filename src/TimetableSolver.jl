@@ -2,13 +2,16 @@ module TimetableSolver
 
 # include files
 include("types.jl")
-include("solver.jl")
+include("encoding.jl")
+include("solving.jl")
+
+# import
+using .Encoding
+using .Solving
 
 # module name
 export TimetableSolver
-# from types.jl
 export SubjectCounts, Division, Teacher, Period, Timetable, Schedule
-# from solver.jl
 export VariableData, get_model, get_solution, convertsolution, applysolution!, solve!
 
 end

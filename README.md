@@ -26,17 +26,16 @@ Now, everything defined in the package will available to use which can be used t
 
 Read the [docs](https://sushant-padha.github.io/TimetableSolver.jl/stable).
 
-## Features
+## Development
 
-- [X] Comprehensive types to express data
-- [X] Fast performance
 
-## Todo
+## Changes
 
-- [X] Add docs
-- [X] Add Github Actions
-- [ ] Optimize performance
-- [ ] Refactor code
-- [ ] Add function docstrings
-- [ ] Add tests
-- [ ] Add examples
+1. Added "fairness constraint" - to minimize maximum deviation in the teacher workload - a form of *minimax optimization* 
+2. Replaced `ConstraintSolver.jl` :( with `GLPK` solver to allow for minimizing over more complex (mixed) linear constraints
+3. Refactored code to create separate submodules for solving and encoding
+4. Added more examples
+
+## TODO
+
+1. Shift to a more capable solver to implement more complex constraints - adding soft penalties to undesirable situations (back to back classes for a teacher, etc), adding convex constraints such as minimizing teacher workload variance (currently CPLEX and Gurobi are options but harder to integrate in code)
