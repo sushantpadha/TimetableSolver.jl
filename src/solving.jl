@@ -15,7 +15,7 @@ export get_model, get_solution, convertsolution, applysolution!, solve!
 const CONSTRAINT_BUILDERS = Vector{Function}()
 
 function register_constraint!(f::Function)
-    push!(CONSTRAINT_BUILDERS, f)
+    return push!(CONSTRAINT_BUILDERS, f)
 end
 
 function define_constraints!(m, modelvars, vardata; fairness::Bool=false)
@@ -113,8 +113,7 @@ function teacher_constraints!(m, modelvars, vardata)
         rowperiod = [get(vars, i, 0) for (_, (vars, _)) in vardata.divvarval_maps[:teacher]]
         filter!(!iszero, rowperiod)
         if isempty(rowperiod)
-            ;
-            break;
+            break
         end
 
         teacher_vars = [modelvars[v] for v in rowperiod]
@@ -124,11 +123,11 @@ function teacher_constraints!(m, modelvars, vardata)
                 v2 = teacher_vars[idx_j]
 
                 # Create a binary variable to handle the "or" logic
-                y = @variable(m, binary = true)
+                y = @variable(m, binary=true)
 
                 # Enforce either v1 - v2 >= 1 or v2 - v1 >= 1 using Big-M
                 # Constraint 1: v1 - v2 >= 1 - M * (1-y)
-                @constraint(m, v1 - v2 >= 1 - M * (1-y))
+                @constraint(m, v1 - v2 >= 1 - M * (1 - y))
 
                 # Constraint 2: v2 - v1 >= 1 - M * y
                 @constraint(m, v2 - v1 >= 1 - M * y)
@@ -146,14 +145,14 @@ function fairness_objective!(m, modelvars, vardata)
     teachers = unique(values(vardata.valmap))
     # indicator z[v,t] = 1 if var v == teacher t
     z = Dict{Tuple{Int,String},VariableRef}()
-    M = length(vardata.allvals)+1  # safe big-M
+    M = length(vardata.allvals) + 1  # safe big-M
 
     for v in vardata.allvars
         for teacher in teachers
             tid = vardata.inversevalmap[teacher]
             z[(v, teacher)] = @variable(m, binary=true, base_name="z[$(v),$teacher]")
-            @constraint(m, modelvars[v] - tid + (1 - z[(v, teacher)])*M >= 0)
-            @constraint(m, modelvars[v] - tid - (1 - z[(v, teacher)])*M <= 0)
+            @constraint(m, modelvars[v] - tid + (1 - z[(v, teacher)]) * M >= 0)
+            @constraint(m, modelvars[v] - tid - (1 - z[(v, teacher)]) * M <= 0)
         end
     end
 
@@ -161,7 +160,7 @@ function fairness_objective!(m, modelvars, vardata)
     for teacher in teachers
         loads[teacher] = @expression(m, sum(z[(v, teacher)] for v in vardata.allvars))
     end
-    mean_expr = (1/length(teachers)) * sum(loads[t] for t in teachers)
+    mean_expr = (1 / length(teachers)) * sum(loads[t] for t in teachers)
 
     # New code for linearizing the objective
     max_diff = @variable(m)
@@ -211,7 +210,9 @@ function get_solution(m::Model, modelvars, vardata)
 end
 
 function convertsolution(rawsolution, vardata)
-    OrderedDict(vardata.varmap[var] => vardata.valmap[val] for (var, val) in rawsolution)
+    return OrderedDict(
+        vardata.varmap[var] => vardata.valmap[val] for (var, val) in rawsolution
+    )
 end
 
 function applysolution!(schedule::Schedule, solution::OrderedDict{String,String})

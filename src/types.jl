@@ -301,9 +301,8 @@ Modify schedule `s` by replacing the value of the field `var` with `val`.
   - Both `var` and `val` are strings.
   - Call `modify!()` on the correct timetable in `s` with the same arguments.
 """
-modify!(s::Schedule, var::String, val::String) = modify!(
-    s.data[split(var, "_")[1]], var, val
-)
+modify!(s::Schedule, var::String, val::String) =
+    modify!(s.data[split(var, "_")[1]], var, val)
 
 """
     modify!(tt::Timetable, var::String, val::String)
