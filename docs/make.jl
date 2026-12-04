@@ -20,7 +20,12 @@ makedocs(;
         "Tutorial" => "tutorial.md",
         "How-To" => "how_to.md",
         "Explanation" => "explanation.md",
-        "Reference" => ["reference/index.md", "reference/types.md", "reference/solving.md", "reference/encoding.md"],
+        "Reference" => [
+            "reference/index.md",
+            "reference/types.md",
+            "reference/solving.md",
+            "reference/encoding.md",
+        ],
     ],
 )
 

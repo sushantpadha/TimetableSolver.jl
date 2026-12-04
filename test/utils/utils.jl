@@ -43,28 +43,28 @@ Print repl-like output (`repl>` lines are actually printed output not an actual
 repl prompt):
 
 ```jldoctest
-julia> replprint = get_printinfo("repl> ")
+julia> replprint = get_printinfo(\"repl> \")
 (::var"#printinfo#13"{var"#printinfo#10#14"{Vector{String}}}) (generic function with 2 methods)
 
-julia> replprint("@time somefunc(arg1, arg2)")
+julia> replprint(\"@time somefunc(arg1, arg2)\")
 repl> @time somefunc(arg1, arg2)
 (::var"#printinfo#13"{var"#printinfo#10#14"{Vector{String}}}) (generic function with 2 methods)
 
-julia> timereplprint = replprint(; prefix="@time ")  # `replprint` itself is also modified
+julia> timereplprint = replprint(; prefix=\"@time \")  # `replprint` itself is also modified
 (::var"#printinfo#13"{var"#printinfo#10#14"{Vector{String}}}) (generic function with 2 methods)
 
-julia> timereplprint("somefunc(arg1, arg2)")
+julia> timereplprint(\"somefunc(arg1, arg2)\")
 repl> @time somefunc(arg1, arg2)
 (::var"#printinfo#13"{var"#printinfo#10#14"{Vector{String}}}) (generic function with 2 methods)
 
-julia> whichreplprint = timereplprint("somefunc(arg1, arg2)"; prefix="@which ", pop=true)
+julia> whichreplprint = timereplprint(\"somefunc(arg1, arg2)\"; prefix=\"@which \", pop=true)
 # new prefix takes effect in next call, but pop takes effect in current one
 
-julia> timereplprint("somefunc(arg1, arg2)")  # `timereplprint` itself was also modified
+julia> timereplprint(\"somefunc(arg1, arg2)\")  # `timereplprint` itself was also modified
 repl> somefunc(arg1, arg2)
 (::var"#printinfo#13"{var"#printinfo#10#14"{Vector{String}}}) (generic function with 2 methods)
 
-julia> whichreplprint("somefunc(arg1, arg2)")
+julia> whichreplprint(\"somefunc(arg1, arg2)\")
 repl> @which somefunc(arg1, arg2)
 (::var"#printinfo#13"{var"#printinfo#10#14"{Vector{String}}}) (generic function with 2 methods)
 ```

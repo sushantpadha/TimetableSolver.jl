@@ -21,10 +21,10 @@ jobs:
       - name: Install JuliaFormatter and check formatting
         run: |
           julia -e '
-            using Pkg; Pkg.add("JuliaFormatter")
-            using JuliaFormatter;
-            is_formatted = format(".", check=true)
-            if !is_formatted
+            using Pkg; Pkg.add(name="JuliaFormatter", version="2")
+            using JuliaFormatter
+            # overwrite=false: do not modify files, just return whether all are formatted
+            if !format(".", overwrite=false, verbose=true)
               @error "Some files are not formatted! Please run JuliaFormatter.format(\".\") locally and commit the changes."
               exit(1)
             end'
