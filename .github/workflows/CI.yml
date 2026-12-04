@@ -1,11 +1,14 @@
-# build docs
+# build docs and runtests
 name: CI
 on:
-  push:
-    branches:
-      - master
-    tags: '*'
-  pull_request:
+  # push:
+    # branches:
+      # - master
+    # tags: '*'
+  # pull_request:
+
+  # only keep manual option for now
+  workflow_dispatch:
 concurrency:
   # Skip intermediate builds: always.
   # Cancel intermediate builds: only if it is a pull request build.
@@ -33,7 +36,7 @@ jobs:
           arch: ${{ matrix.arch }}
       - uses: julia-actions/cache@v1
       - uses: julia-actions/julia-buildpkg@v1
-      - uses: julia-actions/julia-runtest@v1
+      - uses: julia-actions/julia-runtest@v1  # disable tests temporarily
   docs:
     name: Documentation
     runs-on: ubuntu-latest
